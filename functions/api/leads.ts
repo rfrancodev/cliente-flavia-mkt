@@ -29,7 +29,7 @@ const CORS_HEADERS = {
 };
 
 // URL padrão do novo backend serverless em Cloudflare Workers
-const API_URL = "https://leads-api-flavia.SEUSUBDOMINIO.workers.dev/api/leads";
+const API_URL = "https://leads-api-flavia.francorafael.workers.dev/api/leads";
 
 // OPTIONS handler for preflight requests
 export async function onRequestOptions(): Promise<Response> {
