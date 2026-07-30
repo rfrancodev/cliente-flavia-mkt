@@ -10,6 +10,7 @@ interface Env {
     };
     exec: (query: string) => Promise<any>;
   };
+  LEADS_API_URL?: string;
   N8N_WEBHOOK_URL?: string;
 }
 
@@ -27,8 +28,8 @@ const CORS_HEADERS = {
   "Access-Control-Allow-Headers": "Content-Type",
 };
 
-// URL única do fluxo da Ana Flávia dentro do seu n8n
-const N8N_WEBHOOK_URL = "https://n8n.francorafael.com/webhook/69bf5cb1-ea37-4ee3-a313-f5cfe13a50a0";
+// URL padrão do novo backend serverless em Cloudflare Workers
+const API_URL = "https://leads-api-flavia.SEUSUBDOMINIO.workers.dev/api/leads";
 
 // OPTIONS handler for preflight requests
 export async function onRequestOptions(): Promise<Response> {
@@ -121,8 +122,8 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
       )
       .run();
 
-    // 2. Monta o objeto estruturado para enviar ao n8n
-    const payloadParaN8n = {
+    // 2. Monta o objeto estruturado para enviar à API do Cloudflare Workers
+    const payloadParaAPI = {
       id: leadId,
       name: lead.name,
       company: lead.company,
@@ -134,20 +135,22 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
       source: "anaflaviafranco.com"
     };
 
-    // 3. Envia os dados de forma assíncrona para o n8n sem atrasar o carregamento da página do usuário
+    // 3. Envia os dados de forma assíncrona para a nova API de Leads sem atrasar o carregamento da página
+    const targetApiUrl = env.LEADS_API_URL || env.N8N_WEBHOOK_URL || API_URL;
+
     waitUntil(
-      fetch(env.N8N_WEBHOOK_URL || N8N_WEBHOOK_URL, {
+      fetch(targetApiUrl, {
         method: "POST",
         headers: { 
           "Content-Type": "application/json",
           "X-Source-Application": "Cloudflare-Pages" 
         },
-        body: JSON.stringify(payloadParaN8n)
-      }).catch(err => console.error("Falha ao enviar lead para o n8n:", err))
+        body: JSON.stringify(payloadParaAPI)
+      }).catch(err => console.error("Falha ao enviar lead para a API backend:", err))
     );
 
     return new Response(
-      JSON.stringify({ success: true, lead: payloadParaN8n }),
+      JSON.stringify({ success: true, lead: payloadParaAPI }),
       { status: 201, headers: CORS_HEADERS }
     );
   } catch (error: any) {
