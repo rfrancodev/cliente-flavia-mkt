@@ -83,28 +83,55 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
 
   try {
     const lead = await request.json() as {
-      id: string;
-      name: string;
-      company: string;
-      phone: string;
-      segment: string;
-      email: string;
+      id?: string;
+      name?: string;
+      company?: string;
+      phone?: string;
+      segment?: string;
+      email?: string;
       message?: string;
-      date: string;
+      date?: string;
     };
 
-    // Validations
-    if (!lead.name || !lead.company || !lead.phone || !lead.email) {
+    // Validations & sanitization
+    const name = String(lead.name || "").trim().slice(0, 100);
+    const company = String(lead.company || "").trim().slice(0, 100);
+    const email = String(lead.email || "").trim().toLowerCase().slice(0, 120);
+    const phone = String(lead.phone || "").trim().slice(0, 30);
+    const segment = String(lead.segment || "moda").trim().slice(0, 80);
+    const message = String(lead.message || "").trim().slice(0, 2000);
+
+    if (!name || !company || !phone || !email) {
       return new Response(
-        JSON.stringify({ success: false, error: "Missing required fields (name, company, phone, email)." }),
+        JSON.stringify({ success: false, error: "Campos obrigatórios ausentes (nome, empresa, telefone, e-mail)." }),
+        { status: 400, headers: CORS_HEADERS }
+      );
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      return new Response(
+        JSON.stringify({ success: false, error: "Formato de e-mail inválido." }),
         { status: 400, headers: CORS_HEADERS }
       );
     }
 
     const leadId = lead.id || Date.now().toString();
-    const leadSegment = lead.segment || "moda";
-    const leadMessage = lead.message || "";
     const leadDate = lead.date || new Date().toISOString();
+
+    // 0. Garante que a tabela exista antes da inserção
+    await env.DB.prepare(
+      `CREATE TABLE IF NOT EXISTS leads (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        company TEXT NOT NULL,
+        phone TEXT NOT NULL,
+        segment TEXT,
+        email TEXT NOT NULL,
+        message TEXT,
+        date TEXT
+      )`
+    ).run().catch((err: any) => console.warn("Aviso ao criar tabela leads:", err?.message));
 
     // 1. Salva no banco de dados D1 local da Cloudflare
     await env.DB.prepare(
@@ -112,12 +139,12 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
     )
       .bind(
         leadId,
-        lead.name,
-        lead.company,
-        lead.phone,
-        leadSegment,
-        lead.email,
-        leadMessage,
+        name,
+        company,
+        phone,
+        segment,
+        email,
+        message,
         leadDate
       )
       .run();
@@ -125,12 +152,12 @@ export async function onRequestPost(context: RequestContext): Promise<Response> 
     // 2. Monta o objeto estruturado para enviar à API do Cloudflare Workers
     const payloadParaAPI = {
       id: leadId,
-      name: lead.name,
-      company: lead.company,
-      phone: lead.phone,
-      segment: leadSegment,
-      email: lead.email,
-      message: leadMessage,
+      name,
+      company,
+      phone,
+      segment,
+      email,
+      message,
       date: leadDate,
       source: "anaflaviafranco.com"
     };
