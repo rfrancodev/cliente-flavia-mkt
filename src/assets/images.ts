@@ -177,14 +177,6 @@ export const IMAGES = {
       youtubeId: "zGhlEXBNV6s",
     },
     {
-      id: "tec-3",
-      title: "TIM House conecta Creators",
-      format: "Publi & Ecossistema",
-      tag: "TIM House • Conexão & Creators",
-      cover: "https://i.ytimg.com/vi/zNB3GN-XYLU/oar2.jpg",
-      youtubeId: "zNB3GN-XYLU",
-    },
-    {
       id: "tec-4",
       title: "TIM Brasil: Economia & Desconto na Prática",
       format: "Publicidade & Telecom",

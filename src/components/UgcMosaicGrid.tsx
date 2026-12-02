@@ -44,6 +44,16 @@ const KNOWN_DIMENSIONS: Record<string, { width: number; height: number; title: s
     height: 3024,
     title: "Fotografia & Lifestyle",
   },
+  "ugc_loreal.PNG": {
+    width: 1086,
+    height: 1448,
+    title: "L’Oréal Paris • Elseve Óleo Extraordinário",
+  },
+  "pantene_ugc.PNG": {
+    width: 941,
+    height: 1672,
+    title: "Pantene • Sérum Capilar UGC",
+  },
 };
 
 export const UgcMosaicGrid: React.FC<UgcMosaicGridProps> = ({ onSelectImage }) => {
@@ -64,8 +74,8 @@ export const UgcMosaicGrid: React.FC<UgcMosaicGridProps> = ({ onSelectImage }) =
         const ratio = width / height;
 
         let formatType: "tall" | "wide" | "landscape" | "square" = "square";
-        if (ratio < 0.75) {
-          formatType = "tall"; // Retrato vertical alto (ex: 9:16)
+        if (ratio <= 0.8) {
+          formatType = "tall"; // Retrato vertical (ex: 3:4 ou 9:16)
         } else if (ratio > 1.5) {
           formatType = "wide"; // Panorâmica horizontal larga (ex: 16:9)
         } else if (ratio > 1.1) {
@@ -156,8 +166,18 @@ export const UgcMosaicGrid: React.FC<UgcMosaicGridProps> = ({ onSelectImage }) =
     centerBottomLandscape?.id,
   ]);
 
-  // Imagens adicionais caso o usuário adicione mais fotos no futuro
-  const extraImages = imagesList.filter((img) => !usedIds.has(img.id));
+  // Imagens adicionais exibidas no grid complementar (destacando as novas fotos UGC primeiro)
+  const featuredExtraOrder = ["ugc_loreal.PNG", "pantene_ugc.PNG"];
+  const extraImages = imagesList
+    .filter((img) => !usedIds.has(img.id))
+    .sort((a, b) => {
+      const idxA = featuredExtraOrder.indexOf(a.filename);
+      const idxB = featuredExtraOrder.indexOf(b.filename);
+      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+      if (idxA !== -1) return -1;
+      if (idxB !== -1) return 1;
+      return 0;
+    });
 
   // Renderiza um card individual mantendo gap nítido e impedindo qualquer sobreposição
   const renderCard = (
@@ -256,20 +276,16 @@ export const UgcMosaicGrid: React.FC<UgcMosaicGridProps> = ({ onSelectImage }) =
 
       </div>
 
-      {/* CASO O USUÁRIO ADICIONE MAIS FOTOS NA PASTA GALERIA */}
+      {/* GRID COMPLEMENTAR DE FOTOS DA PASTA GALERIA */}
       {extraImages.length > 0 && (
         <div className="pt-2">
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 sm:gap-2.5 md:gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2 sm:gap-2.5 md:gap-3">
             {extraImages.map((foto) => {
-              const aspectClass =
+              const objectPos =
                 foto.formatType === "tall"
-                  ? "aspect-[9/14]"
-                  : foto.formatType === "wide"
-                  ? "aspect-[16/9]"
-                  : foto.formatType === "landscape"
-                  ? "aspect-[4/3]"
-                  : "aspect-square";
-              return renderCard(foto, `w-full ${aspectClass}`);
+                  ? "object-cover object-top"
+                  : "object-cover object-center";
+              return renderCard(foto, "w-full aspect-[3/4]", objectPos);
             })}
           </div>
         </div>

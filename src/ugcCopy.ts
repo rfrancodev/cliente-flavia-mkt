@@ -183,10 +183,10 @@ export const UGC_COPY: UgcCopyStructure = {
     badge: "Portfólio em Vídeo",
     title: "CONTEÚDOS POR NICHOS",
     categories: [
-      { id: "todos", label: "Todos os Vídeos (16)" },
+      { id: "todos", label: "Todos os Vídeos (15)" },
       { id: "beleza", label: "Beleza & Cosméticos (4)" },
       { id: "casa", label: "Casa & Rotina (4)" },
-      { id: "tecnologia", label: "Tecnologia & Apps (4)" },
+      { id: "tecnologia", label: "Tecnologia & Apps (3)" },
       { id: "viagem", label: "Viagem & Experiências (4)" },
     ],
   },
