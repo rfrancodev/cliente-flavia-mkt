@@ -18,6 +18,9 @@ import cifLogo from "./images/cif.jpg";
 import picpayLogo from "./images/picpay.png";
 import eudoraLogo from "./images/eudora.jpeg";
 import hortoAcaciasLogo from "./images/horto-acacias.png";
+import flexPassagensLogo from "./images/flex_passagens.jpg";
+import ifoodLogo from "./images/ifood.jpg";
+import lorealLogo from "./images/loreal.jpg";
 
 export const IMAGES = {
   // Local/Internal Assets
@@ -43,12 +46,18 @@ export const IMAGES = {
   brandElly: ellyLogo,
   brandLuluzinha: luluzinhaLogo,
   brandHortoAcacias: hortoAcaciasLogo,
+  brandFlexPassagens: flexPassagensLogo,
+  brandIfood: ifoodLogo,
+  brandLoreal: lorealLogo,
 
   ugcBrandLogos: [
     { name: "TIM", logo: timLogo, bgColor: "#01326D", fit: "cover" as const, padding: "p-0" },
     { name: "Cif", logo: cifLogo, bgColor: "#FFFFFF", fit: "contain" as const, padding: "p-2.5 sm:p-3" },
     { name: "PicPay", logo: picpayLogo, bgColor: "#00C869", fit: "cover" as const, padding: "p-0" },
+    { name: "iFood", logo: ifoodLogo, bgColor: "#EA1D2C", fit: "cover" as const, padding: "p-0", imgClass: "scale-[1.06]" },
+    { name: "L'Oréal Paris", logo: lorealLogo, bgColor: "#FFFFFF", fit: "contain" as const, padding: "p-2 sm:p-2.5" },
     { name: "Eudora", logo: eudoraLogo, bgColor: "#623A52", fit: "cover" as const, padding: "p-0", imgClass: "scale-[1.20]" },
+    { name: "Flex Passagens", logo: flexPassagensLogo, bgColor: "#4D35FF", fit: "cover" as const, padding: "p-0" },
     { name: "Milu Tecidos", logo: miluLogo, bgColor: "#0C1013", fit: "cover" as const, padding: "p-0" },
     { name: "Del Rey", logo: delreyLogo, bgColor: "#0C1013", fit: "cover" as const, padding: "p-0" },
     { name: "Floricultura Emily", logo: ellyLogo, bgColor: "#E3C0AA", fit: "cover" as const, padding: "p-0" },
@@ -105,6 +114,14 @@ export const IMAGES = {
       cover: "https://i.ytimg.com/vi/oN11FuDE8Y4/oar2.jpg",
       youtubeId: "oN11FuDE8Y4",
     },
+    {
+      id: "bel-4",
+      title: "Novo Óleo Extraordinário Elseve (L’Oréal Paris)",
+      format: "Publi & Cuidados Capilares",
+      tag: "L’Oréal Paris • Elseve Óleo Extraordinário",
+      cover: "https://i.ytimg.com/vi/qrhPDPu034U/oar2.jpg",
+      youtubeId: "qrhPDPu034U",
+    },
   ],
 
   ugcCasa: [
@@ -131,6 +148,14 @@ export const IMAGES = {
       tag: "Leite Moça • Dica & Sobremesa",
       cover: "https://i.ytimg.com/vi/dXy5KM88zws/oar2.jpg",
       youtubeId: "dXy5KM88zws",
+    },
+    {
+      id: "cas-4",
+      title: "Não passe raiva e nem fome: peça iFood",
+      format: "Publi & Delivery",
+      tag: "iFood • Praticidade & Alimentação",
+      cover: "https://i.ytimg.com/vi/udz1p0Tny6g/oar2.jpg",
+      youtubeId: "udz1p0Tny6g",
     },
   ],
 
@@ -159,6 +184,14 @@ export const IMAGES = {
       cover: "https://i.ytimg.com/vi/zNB3GN-XYLU/oar2.jpg",
       youtubeId: "zNB3GN-XYLU",
     },
+    {
+      id: "tec-4",
+      title: "TIM Brasil: Economia & Desconto na Prática",
+      format: "Publicidade & Telecom",
+      tag: "TIM Brasil • Economia & Benefícios",
+      cover: "https://i.ytimg.com/vi/IlqGO8jRoxA/oar2.jpg",
+      youtubeId: "IlqGO8jRoxA",
+    },
   ],
 
   ugcViagem: [
@@ -185,6 +218,14 @@ export const IMAGES = {
       tag: "Passos - MG • Cultura Regional",
       cover: "https://i.ytimg.com/vi/8v3d9u9XxNM/oar2.jpg",
       youtubeId: "8v3d9u9XxNM",
+    },
+    {
+      id: "via-4",
+      title: "Flex Passagens: o guichê foi para o WhatsApp",
+      format: "Publi & Viagens",
+      tag: "Flex Passagens • Passagens sem Estresse",
+      cover: "https://i.ytimg.com/vi/9kCiD5cNO1w/oar2.jpg",
+      youtubeId: "9kCiD5cNO1w",
     },
   ],
 

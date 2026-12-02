@@ -26,7 +26,8 @@ import {
   Layers,
   Camera,
   Smartphone,
-  Check
+  Check,
+  Briefcase
 } from "lucide-react";
 import { UGC_COPY } from "../ugcCopy";
 import { IMAGES } from "../assets/images";
@@ -35,10 +36,10 @@ import { UgcMetricsGrid } from "./UgcMetricsGrid";
 import { UgcVideoPortfolio } from "./UgcVideoPortfolio";
 
 interface UgcPageProps {
-  onNavigateHome: () => void;
+  onNavigateHome?: () => void;
 }
 
-export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
+export const UgcPage: React.FC<UgcPageProps> = () => {
   // Estado do menu lateral inspirado no layout da imagem de referência
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,6 +79,11 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
     setIsSubmitting(true);
     setErrorMessage("");
 
+    const leadSource =
+      typeof window !== "undefined" && window.location.pathname.toLowerCase().includes("ugc")
+        ? "anaflaviafranco.com/ugc"
+        : "anaflaviafranco.com";
+
     const leadRecord = {
       name: formData.name,
       company: formData.company,
@@ -85,7 +91,7 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
       phone: formData.phone,
       segment: `${formData.niche} (${formData.campaignType})`,
       message: formData.message || "Interesse em criação de conteúdo UGC para marca.",
-      source: "anaflaviafranco.com/ugc",
+      source: leadSource,
       date: new Date().toLocaleString("pt-BR"),
       id: Date.now().toString(),
     };
@@ -171,17 +177,9 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
 
           {/* Ações da Direita */}
           <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              onClick={onNavigateHome}
-              className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-stone-300 hover:text-white bg-stone-900/80 hover:bg-stone-800 border border-stone-700/80 rounded-full transition-colors cursor-pointer"
-            >
-              <span>←</span>
-              <span>{UGC_COPY.navigation.homeLabel}</span>
-            </button>
-
             <a
               href="#contato"
-              className="hidden md:inline-flex px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-full bg-brand-gold-500 text-stone-950 hover:bg-brand-gold-400 transition-all shadow-sm hover:shadow-md cursor-pointer"
+              className="hidden md:inline-flex px-4 py-2 text-xs uppercase tracking-wider font-semibold rounded-full bg-brand-gold-500 text-stone-950 hover:bg-brand-gold-400 transition-all shadow-sm hover:shadow-md cursor-pointer whitespace-nowrap shrink-0"
             >
               {UGC_COPY.navigation.ctaHeader}
             </a>
@@ -245,21 +243,6 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
                   </button>
                 </div>
 
-                {/* Troca de Página para Social Media */}
-                <button
-                  onClick={() => {
-                    setIsMenuOpen(false);
-                    onNavigateHome();
-                  }}
-                  className="w-full flex items-center justify-between p-3 rounded-xl bg-stone-900 hover:bg-stone-800 border border-stone-800 text-left transition-colors group cursor-pointer"
-                >
-                  <div className="flex items-center gap-2 text-xs uppercase tracking-wider text-stone-300">
-                    <span className="p-1 rounded bg-stone-800 text-brand-gold-400 group-hover:scale-105 transition-transform">←</span>
-                    <span>{UGC_COPY.navigation.homeLabel}</span>
-                  </div>
-                  <ExternalLink className="w-3.5 h-3.5 text-stone-500 group-hover:text-stone-300" />
-                </button>
-
                 {/* Links de navegação */}
                 <nav className="flex flex-col space-y-1">
                   {[
@@ -268,6 +251,7 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
                     { href: "#videos", label: "Vídeos & Portfólio (9:16)" },
                     { href: "#galeria", label: "Galeria de Fotos" },
                     { href: "#metricas", label: "Métricas & Resultados" },
+                    { href: "#solucoes", label: "Soluções & Serviços" },
                     { href: "#contato", label: "Fale Comigo & Proposta" },
                   ].map((link) => (
                     <a
@@ -556,14 +540,14 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
           <div className="flex overflow-hidden group">
             <div className="animate-marquee-rtl group-hover:[animation-play-state:paused] flex items-center">
               {[
-                ...IMAGES.ugcBrandLogos.slice(4),
-                ...IMAGES.ugcBrandLogos.slice(0, 4),
-                ...IMAGES.ugcBrandLogos.slice(4),
-                ...IMAGES.ugcBrandLogos.slice(0, 4),
-                ...IMAGES.ugcBrandLogos.slice(4),
-                ...IMAGES.ugcBrandLogos.slice(0, 4),
-                ...IMAGES.ugcBrandLogos.slice(4),
-                ...IMAGES.ugcBrandLogos.slice(0, 4),
+                ...IMAGES.ugcBrandLogos.slice(6),
+                ...IMAGES.ugcBrandLogos.slice(0, 6),
+                ...IMAGES.ugcBrandLogos.slice(6),
+                ...IMAGES.ugcBrandLogos.slice(0, 6),
+                ...IMAGES.ugcBrandLogos.slice(6),
+                ...IMAGES.ugcBrandLogos.slice(0, 6),
+                ...IMAGES.ugcBrandLogos.slice(6),
+                ...IMAGES.ugcBrandLogos.slice(0, 6),
               ].map((brand, idx) => (
                 <div key={`row2-${idx}`} className="flex-shrink-0 px-3 sm:px-4 md:px-5">
                   <div
@@ -637,6 +621,63 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
 
           {/* Grid 2x2 com Gráficos Donut e Barras Verticais SVG puro */}
           <UgcMetricsGrid />
+
+        </div>
+      </section>
+
+      {/* 7.5. SOLUÇÕES — ESTRATÉGIA, CONTEÚDO E PRESENÇA DIGITAL (SERVIÇOS) */}
+      <section id="solucoes" className="py-20 bg-stone-50 border-b border-stone-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+          {/* Cabeçalho da Seção */}
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <span className="text-xs font-bold uppercase tracking-widest text-brand-gold-600 inline-flex items-center justify-center">
+              <Briefcase className="w-3.5 h-3.5 mr-1.5" />
+              {UGC_COPY.solutions.badge}
+            </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-stone-900 tracking-tight text-balance">
+              {UGC_COPY.solutions.title}{" "}
+              <span className="italic font-normal text-brand-gold-600">
+                {UGC_COPY.solutions.titleHighlight}
+              </span>
+            </h2>
+            <p className="text-sm sm:text-base text-stone-600 leading-relaxed max-w-2xl mx-auto">
+              {UGC_COPY.solutions.description}
+            </p>
+          </div>
+
+          {/* Lista Editorial de Serviços */}
+          <div className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-4 border-b border-stone-200">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-stone-900 tracking-tight">
+                {UGC_COPY.solutions.servicesTitle}
+              </h3>
+              <span className="text-xs font-semibold uppercase tracking-widest text-stone-500">
+                {UGC_COPY.solutions.servicesSubtitle}
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              {UGC_COPY.solutions.items.map((service, index) => (
+                <div
+                  key={service.id}
+                  className="p-5 sm:p-6 bg-white hover:bg-stone-100/70 rounded-2xl border border-stone-200/90 hover:border-brand-gold-500/50 transition-colors duration-200 flex items-start gap-4 group"
+                >
+                  <span className="font-mono text-xs font-semibold tabular-nums text-brand-gold-600 pt-1 shrink-0 select-none">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="space-y-1">
+                    <h4 className="font-serif text-base font-bold text-stone-900 group-hover:text-brand-gold-700 transition-colors leading-snug">
+                      {service.name}
+                    </h4>
+                    <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
         </div>
       </section>
@@ -935,15 +976,10 @@ export const UgcPage: React.FC<UgcPageProps> = ({ onNavigateHome }) => {
       </section>
 
       {/* RODAPÉ */}
-      <footer className="py-8 bg-stone-950 text-stone-400 border-t border-stone-800 text-xs text-center space-y-3">
-        <div className="flex items-center justify-center gap-6">
-          <button
-            onClick={onNavigateHome}
-            className="hover:text-stone-200 transition-colors cursor-pointer"
-          >
-            ← Voltar para Social Media & Estratégia
-          </button>
-        </div>
+      <footer className="py-8 bg-stone-950 text-stone-400 border-t border-stone-800 text-xs text-center space-y-2">
+        <p className="font-serif text-sm font-semibold text-stone-200">
+          Ana Flávia Franco
+        </p>
         <p>© {new Date().getFullYear()} Ana Flávia Franco. Todos os direitos reservados.</p>
       </footer>
 

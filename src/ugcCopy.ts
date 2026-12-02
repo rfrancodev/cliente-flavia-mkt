@@ -10,6 +10,12 @@ export interface UgcBrandItem {
   color: string;
 }
 
+export interface UgcSolutionService {
+  id: string;
+  name: string;
+  description: string;
+}
+
 export interface UgcCopyStructure {
   navigation: {
     backToHome: string;
@@ -62,6 +68,15 @@ export interface UgcCopyStructure {
       growth: string;
       note: string;
     }[];
+  };
+  solutions: {
+    badge: string;
+    title: string;
+    titleHighlight: string;
+    description: string;
+    servicesTitle: string;
+    servicesSubtitle: string;
+    items: UgcSolutionService[];
   };
   services: {
     badge: string;
@@ -127,8 +142,8 @@ export const UGC_COPY: UgcCopyStructure = {
     greeting: "Sua nova creator favorita,",
     name: "Ana Flávia",
     paragraphs: [
-      "Sou uma cearense que viveu no Rio e hoje está encantada por Minas Gerais. Aos 49 anos, me especializei e estou me formando em Produção de Conteúdo Digital.",
-      "Minha alegria é produzir um conteúdo leve, autêntico e cativante, que atrai pessoas reais para as marcas que represento. Inspirada na vida real, mantenho a espontaneidade, respeitando a essência de cada empresa e apresentando-a de forma natural e interessante."
+      "Sou cearense de origem e carioca de coração. Atualmente, moro em Minas Gerais e estou encantada com as belezas e a essência mineiras.",
+      "Minha alegria é produzir um conteúdo leve, autêntico e cativante, que atrai pessoas para as marcas que represento. Inspirada na vida real, mantenho a espontaneidade, respeitando a essência de cada empresa e apresentando-a de forma natural e interessante."
     ],
     pillars: [
       {
@@ -153,7 +168,10 @@ export const UGC_COPY: UgcCopyStructure = {
       { name: "TIM", segment: "Telecomunicações", logoText: "TIM", color: "from-blue-600 to-blue-800" },
       { name: "Cif", segment: "Cuidados com a Casa", logoText: "Cif", color: "from-emerald-600 to-green-700" },
       { name: "PicPay", segment: "Fintech & Pagamentos", logoText: "PicPay", color: "from-green-600 to-emerald-800" },
+      { name: "iFood", segment: "Delivery & Alimentação", logoText: "iFood", color: "from-red-600 to-red-700" },
+      { name: "L'Oréal Paris", segment: "Beleza & Cosméticos", logoText: "L'Oréal", color: "from-neutral-800 to-black" },
       { name: "Eudora", segment: "Beleza & Cosméticos", logoText: "Eudora", color: "from-purple-700 to-purple-900" },
+      { name: "Flex Passagens", segment: "Viagens & Turismo", logoText: "Flex", color: "from-indigo-600 to-violet-700" },
       { name: "Milu Tecidos", segment: "Moda & Confecção", logoText: "Milu", color: "from-rose-700 to-red-900" },
       { name: "Del Rey", segment: "Vestuário", logoText: "Del Rey", color: "from-sky-700 to-indigo-900" },
       { name: "Floricultura Emilly", segment: "Flores & Decoração", logoText: "Emilly", color: "from-amber-700 to-yellow-800" },
@@ -165,11 +183,11 @@ export const UGC_COPY: UgcCopyStructure = {
     badge: "Portfólio em Vídeo",
     title: "CONTEÚDOS POR NICHOS",
     categories: [
-      { id: "todos", label: "Todos os Vídeos (12)" },
-      { id: "beleza", label: "Beleza & Cosméticos (3)" },
-      { id: "casa", label: "Casa & Rotina (3)" },
-      { id: "tecnologia", label: "Tecnologia & Apps (3)" },
-      { id: "viagem", label: "Viagem & Experiências (3)" },
+      { id: "todos", label: "Todos os Vídeos (16)" },
+      { id: "beleza", label: "Beleza & Cosméticos (4)" },
+      { id: "casa", label: "Casa & Rotina (4)" },
+      { id: "tecnologia", label: "Tecnologia & Apps (4)" },
+      { id: "viagem", label: "Viagem & Experiências (4)" },
     ],
   },
 
@@ -185,34 +203,106 @@ export const UGC_COPY: UgcCopyStructure = {
       {
         id: "seguidores",
         label: "Comunidade Total",
-        value: "11K+",
-        detail: "8.8K Instagram • 2.1K TikTok • YouTube",
-        growth: "+19.5%",
+        value: "12,3K+",
+        detail: "10,13K Instagram · 2,19K TikTok · 19 YouTube",
+        growth: "Alto",
         note: "Crescimento orgânico constante",
       },
       {
-        id: "engajamento",
-        label: "Engajamento Total",
-        value: "37.2K",
-        detail: "Interações, salvamentos e comentários ativos",
-        growth: "+99.3%",
-        note: "Alta retenção do público",
+        id: "taxa-ig",
+        label: "Taxa de Engajamento (Instagram)",
+        value: "326,7%",
+        detail: "876,25 visualizações · 500,5 alcance · 1,5 mil compartilhamentos",
+        growth: "Alto",
+        note: "Média de 106,09 curtidas e 53,95 comentários",
       },
       {
-        id: "impressoes",
-        label: "Impressões no Período",
-        value: "19.5K+",
-        detail: "Exibições e alcance em posts e vídeos verticais",
-        growth: "+85.4%",
-        note: "Audiência qualificada",
+        id: "taxa-tt",
+        label: "Taxa de Engajamento (TikTok)",
+        value: "9,5%",
+        detail: "187,06 visualizações · 36 vídeos · 10,81 curtidas",
+        growth: "Alto",
+        note: "3,44 compartilhamentos e 1,5 comentários em média",
       },
       {
-        id: "taxa",
-        label: "Taxa de Engajamento",
-        value: "222%",
-        detail: "Média no Instagram (muito acima do mercado)",
-        growth: "Top Tier",
-        note: "Forte conexão com os seguidores",
+        id: "retencao-yt",
+        label: "YouTube (Retenção & Tempo)",
+        value: "23,8h",
+        detail: "342,53 visualizações médias · 0,5% retenção do público",
+        growth: "19 inscritos",
+        note: "2,27 curtidas e 0,93 compartilhamentos em média",
+      },
+    ],
+  },
+
+  solutions: {
+    badge: "Soluções",
+    title: "Estratégia, conteúdo e",
+    titleHighlight: "presença digital",
+    description:
+      "Serviços desenvolvidos para empresas que desejam fortalecer sua marca, aumentar autoridade e transformar suas redes sociais em um canal de relacionamento e oportunidades de negócio.",
+    servicesTitle: "Serviços",
+    servicesSubtitle: "Estratégia · Gestão · Produção",
+    items: [
+      {
+        id: "s1",
+        name: "Posicionamento de Marca",
+        description:
+          "Construção de uma identidade forte e memorável para destacar seu negócio na mente do consumidor.",
+      },
+      {
+        id: "s2",
+        name: "Definição de Estratégia",
+        description:
+          "Planejamento tático de canais, funis de conteúdo e calendários de postagem focados em conversão.",
+      },
+      {
+        id: "s3",
+        name: "Gestão de Redes Sociais",
+        description:
+          "Gerenciamento completo do Instagram, TikTok e outras mídias sociais para crescimento orgânico.",
+      },
+      {
+        id: "s4",
+        name: "Captação de Fotos e Vídeos",
+        description:
+          "Direção criativa e captação de materiais audiovisuais profissionais para sua empresa.",
+      },
+      {
+        id: "s5",
+        name: "Edição de Vídeos (Reels & TikTok)",
+        description:
+          "Cortes dinâmicos, efeitos modernos, legendas atraentes e áudios que geram alto engajamento.",
+      },
+      {
+        id: "s6",
+        name: "Criação de Conteúdo",
+        description:
+          "Desenvolvimento de roteiros estratégicos, posts de carrossel, histórias e interações diárias.",
+      },
+      {
+        id: "s7",
+        name: "Design para Redes Sociais",
+        description:
+          "Identidade visual premium aplicada a cada publicação para transmitir sofisticação.",
+      },
+      {
+        id: "s8",
+        name: "UGC (User Generated Content)",
+        description:
+          "Criação de vídeos autênticos de formato 'criador-usuário', conectando-se diretamente com a dor do cliente.",
+      },
+      {
+        id: "s9",
+        name: "Collab de Produtos e Serviços",
+        description:
+          "Estratégia de parcerias e promoções cruzadas para ampliar o alcance e reputação da marca.",
+      },
+      {
+        id: "s10",
+        name: "Análise de Métricas e Resultados",
+        description:
+          "Relatórios mensais de performance com otimização contínua de ROI e alcance.",
       },
     ],
   },
